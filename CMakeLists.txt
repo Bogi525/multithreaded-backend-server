@@ -5,6 +5,8 @@ project(TcpServer)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+include(CTest)
+
 find_package(OpenSSL REQUIRED)
 find_package(SQLite3 REQUIRED)
 
@@ -61,3 +63,27 @@ target_include_directories(client PRIVATE
     client/inc
     logging/inc
 )
+
+if(BUILD_TESTING)
+    add_executable(parser_tests
+        protocol/src/parser.cpp
+        tests/parser_tests.cpp
+    )
+
+    target_include_directories(parser_tests PRIVATE
+        protocol/inc
+    )
+
+    add_test(NAME parser_tests COMMAND parser_tests)
+
+    add_executable(kv_store_tests
+        storage/src/kv_store.cpp
+        tests/kv_store_tests.cpp
+    )
+
+    target_include_directories(kv_store_tests PRIVATE
+        storage/inc
+    )
+
+    add_test(NAME kv_store_tests COMMAND kv_store_tests)
+endif()

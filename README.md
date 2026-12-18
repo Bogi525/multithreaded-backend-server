@@ -121,11 +121,19 @@ DEL <key>
 ## Build Instructions
 
 ```bash
-mkdir build
+mkdir -p build
 cd build
 cmake ..
-make
+cmake --build .
 ```
+
+Run the unit tests:
+
+```bash
+ctest --output-on-failure
+```
+
+Jenkins runs the same build and test commands from the [`Jenkinsfile`](./Jenkinsfile). The Jenkins agent needs CMake, a C++20 compiler, OpenSSL development files, and SQLite3 development files installed.
 
 Run the server:
 
