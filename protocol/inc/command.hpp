@@ -15,7 +15,7 @@ enum class CommandType {
 };
 
 struct Command {
-    CommandType type;
+    CommandType type = CommandType::UNKNOWN;
     std::vector<std::string> args;
 };
 
